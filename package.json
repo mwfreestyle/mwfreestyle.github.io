@@ -4,8 +4,7 @@
   "description": "",
   "scripts": {
     "build": "eleventy",
-    "serve": "eleventy --serve",
-    "deploy": "eleventy && rsync -avz --delete _site/ ec2web:~/public/mwfc/"
+    "serve": "eleventy --serve"
   },
   "keywords": [],
   "author": "",

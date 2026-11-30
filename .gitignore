@@ -1,4 +1,5 @@
 .env
+.direnv/
 *.tar.gz
 node_modules/
 _site/

@@ -46,7 +46,7 @@
         "name": "Freestylerz",
         "image": "/img/programs/freestylerz.webp",
         "blurb": "Our core park program, building freestyle skills at a competitive-track level.",
-        "age": "13 to 17",
+        "age": "13 to 18",
         "schedule": {
           "start": "January 2",
           "end": "March 21"
@@ -90,7 +90,7 @@
           "name": "Freeride Comp Team",
           "image": "/img/programs/freeride.webp",
           "blurb": "Big mountain skiing in the powder and steeps of Mount Washington.",
-          "age": "11+",
+          "age": "12 to 18",
           "schedule": { "start": "January 2", "end": "March 21" },
           "prices": [
             { "label": "1 day/week", "value": "$1694", "days": "+/- 26" },
@@ -110,7 +110,7 @@
       "name": "Competitive Freestyle",
       "image": "/img/programs/competitive-freestyle.webp",
       "blurb": "For athletes actively competing or training toward provincial/national events.",
-      "age": "10 to 17",
+      "age": "13 to 18",
       "schedule": { "start": "January 2", "end": "March 28" },
       "prices": [
         { "label": "2 days/week", "value": "$2662", "days": "+/- 42" }
@@ -166,7 +166,7 @@
       "blurb": "For skiers who trade spring break for spring snow.",
       "age": "9+",
       "snowregUrl": "",
-      "schedule": { "start": "TBA", "end": "" },
+      "schedule": { "start": "March 16", "end": "March 18" },
       "prices": [
         { "label": "3 days camp", "value": "TBA", "days": "" }
       ],
