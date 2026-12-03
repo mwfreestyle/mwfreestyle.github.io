@@ -7,47 +7,95 @@ description: Upcoming Mount Washington Freestyle Club events.
 
 {{ "src/content/schedule.md" | markdownFile | safe }}
 
-<h2 class="schedule-heading">Program Dates</h2>
-<table class="schedule-table schedule-table--programs">
-  <thead>
-    <tr>
-      <th scope="col">Program</th>
-      <th scope="col">Starts</th>
-      <th scope="col">Ends</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for key, p in programs %}
-      {% if p.type == "fullSeason" or p.type == "camp" %}
-      <tr>
-        <td data-label="Program">
-          {% for pg in collections.all %}
-            {% if pg.data.program == key %}
-              <a href="{{ pg.url }}">{{ p.name }}</a>
-            {% endif %}
-          {% endfor %}
-        </td>
-        <td data-label="Starts">{{ p.schedule.start or "TBA" }}</td>
-        <td data-label="Ends">{{ p.schedule.end or "TBA" }}</td>
-      </tr>
-      {% endif %}
-    {% endfor %}
-  </tbody>
-</table>
-
 <div class="schedule-tabs" data-tabs>
   <div class="schedule-tabs__list" role="tablist"
-       aria-label="Event type" hidden>
-    <button type="button" role="tab" id="tab-freestyle"
-            aria-controls="panel-freestyle"
-            aria-selected="true">Freestyle</button>
-    <button type="button" role="tab" id="tab-freeride"
-            aria-controls="panel-freeride"
-            aria-selected="false">Freeride</button>
+       aria-label="Schedule" hidden>
+    <button type="button" role="tab" id="tab-programs"
+            aria-controls="panel-programs"
+            aria-selected="true">Programs</button>
     <button type="button" role="tab" id="tab-calendar"
             aria-controls="panel-calendar"
             aria-selected="false">Club calendar</button>
+    <button type="button" role="tab" id="tab-freestyle"
+            aria-controls="panel-freestyle"
+            aria-selected="false">Freestyle</button>
+    <button type="button" role="tab" id="tab-freeride"
+            aria-controls="panel-freeride"
+            aria-selected="false">Freeride</button>
   </div>
+
+  <section id="panel-programs" role="tabpanel"
+           aria-labelledby="tab-programs">
+    <h2 class="schedule-heading">Program Dates</h2>
+    <table class="schedule-table schedule-table--programs">
+      <thead>
+        <tr>
+          <th scope="col">Program</th>
+          <th scope="col">Starts</th>
+          <th scope="col">Ends</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key, p in programs %}
+          {% if p.type == "fullSeason" or p.type == "camp" %}
+          <tr>
+            <td data-label="Program">
+              {% for pg in collections.all %}
+                {% if pg.data.program == key %}
+                  <a href="{{ pg.url }}">{{ p.name }}</a>
+                {% endif %}
+              {% endfor %}
+            </td>
+            <td data-label="Starts">
+              {{ p.schedule.start or "TBA" }}
+            </td>
+            <td data-label="Ends">
+              {{ p.schedule.end or "TBA" }}
+            </td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="panel-calendar" role="tabpanel"
+           aria-labelledby="tab-calendar">
+    <h2 class="schedule-heading">Club calendar</h2>
+    {% if not calendar.available %}
+      <p>The club calendar is not available right now.</p>
+    {% elif not calendar.months.length %}
+      <p>No upcoming events.</p>
+    {% else %}
+      {% for month in calendar.months %}
+      <h3 class="calendar-month">{{ month.label }}</h3>
+      <table class="schedule-table schedule-table--calendar">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Event</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in month.events %}
+          <tr>
+            <td class="event-dates" data-label="Date">
+              {{ item.start | dateRange(item.end) }}
+            </td>
+            <td class="event" data-label="Event">
+              {{ item.title }}
+            </td>
+            <td class="event-time" data-label="Time">
+              {{ item.time }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endfor %}
+    {% endif %}
+  </section>
 
   <section id="panel-freestyle" role="tabpanel"
            aria-labelledby="tab-freestyle">
@@ -139,44 +187,6 @@ description: Upcoming Mount Washington Freestyle Club events.
     <div class="schedule-note callout">
       {{ "src/content/freeride-note.md" | markdownFile | safe }}
     </div>
-  </section>
-
-  <section id="panel-calendar" role="tabpanel"
-           aria-labelledby="tab-calendar">
-    <h2 class="schedule-heading">Club calendar</h2>
-    {% if not calendar.available %}
-      <p>The club calendar is not available right now.</p>
-    {% elif not calendar.months.length %}
-      <p>No upcoming events.</p>
-    {% else %}
-      {% for month in calendar.months %}
-      <h3 class="calendar-month">{{ month.label }}</h3>
-      <table class="schedule-table schedule-table--calendar">
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Event</th>
-            <th scope="col">Time</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for item in month.events %}
-          <tr>
-            <td class="event-dates" data-label="Date">
-              {{ item.start | dateRange(item.end) }}
-            </td>
-            <td class="event" data-label="Event">
-              {{ item.title }}
-            </td>
-            <td class="event-time" data-label="Time">
-              {{ item.time }}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endfor %}
-    {% endif %}
   </section>
 </div>
 

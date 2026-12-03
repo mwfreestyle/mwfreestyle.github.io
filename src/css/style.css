@@ -1476,6 +1476,10 @@ main { display: flow-root; }
   text-align: center;
 }
 
+main:has(.schedule-tabs) {
+    width: 100%;
+}
+
 @media (max-width: 600px) {
   .calendar-month { width: 100%; }
   .schedule-tabs__list { gap: 0.25rem; }
