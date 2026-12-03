@@ -1450,3 +1450,37 @@ main { display: flow-root; }
     margin: 1rem auto;
   }
 }
+
+
+/* Schedule ------------------------------------
+ */
+/* Club calendar tab */
+.calendar-month {
+  width: 80%;
+  margin: 1.5rem auto 0.5rem;
+}
+.schedule-table--calendar {
+  table-layout: fixed;
+  margin-top: 0;
+}
+.schedule-table--calendar th:nth-child(1) { width: 30%; }
+.schedule-table--calendar th:nth-child(3) { width: 28%; }
+.schedule-table--calendar th:nth-child(2),
+.schedule-table--calendar td:nth-child(2) {
+  text-align: left;
+}
+.schedule-table--calendar td:first-child {
+  white-space: normal;
+}
+.schedule-table--calendar td:nth-child(3) {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .calendar-month { width: 100%; }
+  .schedule-tabs__list { gap: 0.25rem; }
+  .schedule-tabs__list [role="tab"] {
+    font-size: 1.2rem;
+    padding: 0.4rem 0.6rem;
+  }
+}

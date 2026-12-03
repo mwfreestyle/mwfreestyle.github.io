@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "icu-data": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793302068,
+        "narHash": "sha256-pCuKgq+nQidLkIqethlOvqqIOzXMVFTui/fPz6yazTk=",
+        "owner": "unicode-org",
+        "repo": "icu-data",
+        "rev": "6eac2f4d349d9f4a0825103bb41845d8e5ab7add",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unicode-org",
+        "repo": "icu-data",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795963614,
@@ -18,6 +34,7 @@
     },
     "root": {
       "inputs": {
+        "icu-data": "icu-data",
         "nixpkgs": "nixpkgs"
       }
     }

@@ -2,6 +2,9 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily calendar refresh. Time is UTC: 4:23 AM in BC.
+    - cron: "23 11 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,9 +21,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          # Newest Node 22, for current time zone rules.
+          check-latest: true
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

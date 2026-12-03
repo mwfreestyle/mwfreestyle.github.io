@@ -44,6 +44,9 @@ description: Upcoming Mount Washington Freestyle Club events.
     <button type="button" role="tab" id="tab-freeride"
             aria-controls="panel-freeride"
             aria-selected="false">Freeride</button>
+    <button type="button" role="tab" id="tab-calendar"
+            aria-controls="panel-calendar"
+            aria-selected="false">Club calendar</button>
   </div>
 
   <section id="panel-freestyle" role="tabpanel"
@@ -66,9 +69,15 @@ description: Upcoming Mount Washington Freestyle Club events.
             <td class="event-dates" data-label="Date">
               {{ event.startDate | dateRange(event.endDate) }}
             </td>
-            <td class="event" data-label="Event">{{ event.title }}</td>
-            <td class="event-location" data-label="Location">{{ event.location }}</td>
-            <td class="event-level" data-label="Level">{{ event.level }}</td>
+            <td class="event" data-label="Event">
+              {{ event.title }}
+            </td>
+            <td class="event-location" data-label="Location">
+              {{ event.location }}
+            </td>
+            <td class="event-level" data-label="Level">
+              {{ event.level }}
+            </td>
             <td class="event-disciplines" data-label="Disciplines">
               {% if event.disciplines %}
                 {{ event.disciplines | join(", ") }}
@@ -100,8 +109,12 @@ description: Upcoming Mount Washington Freestyle Club events.
             <td class="event-dates" data-label="Date">
               {{ event.startDate | dateRange(event.endDate) }}
             </td>
-            <td class="event" data-label="Event">{{ event.title }}</td>
-            <td class="event-location" data-label="Location">{{ event.location }}</td>
+            <td class="event" data-label="Event">
+              {{ event.title }}
+            </td>
+            <td class="event-location" data-label="Location">
+              {{ event.location }}
+            </td>
             <td class="event-reg" data-label="Registration opens">
               <div class="event-reg__body">
                 {% if event.registrationOpens %}
@@ -111,7 +124,8 @@ description: Upcoming Mount Washington Freestyle Club events.
                 {% endif %}
                 {% if event.liveheatsId %}
                   <a class="snowreg-btn snowreg-btn--cell"
-                     href="https://liveheats.com/events/{{ event.liveheatsId }}"
+                     href="https://liveheats.com/events/{{
+                       event.liveheatsId }}"
                      target="_blank"
                      rel="noopener noreferrer">Register</a>
                 {% endif %}
@@ -125,6 +139,44 @@ description: Upcoming Mount Washington Freestyle Club events.
     <div class="schedule-note callout">
       {{ "src/content/freeride-note.md" | markdownFile | safe }}
     </div>
+  </section>
+
+  <section id="panel-calendar" role="tabpanel"
+           aria-labelledby="tab-calendar">
+    <h2 class="schedule-heading">Club calendar</h2>
+    {% if not calendar.available %}
+      <p>The club calendar is not available right now.</p>
+    {% elif not calendar.months.length %}
+      <p>No upcoming events.</p>
+    {% else %}
+      {% for month in calendar.months %}
+      <h3 class="calendar-month">{{ month.label }}</h3>
+      <table class="schedule-table schedule-table--calendar">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Event</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in month.events %}
+          <tr>
+            <td class="event-dates" data-label="Date">
+              {{ item.start | dateRange(item.end) }}
+            </td>
+            <td class="event" data-label="Event">
+              {{ item.title }}
+            </td>
+            <td class="event-time" data-label="Time">
+              {{ item.time }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endfor %}
+    {% endif %}
   </section>
 </div>
 
