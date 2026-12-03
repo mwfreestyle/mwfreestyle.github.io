@@ -91,7 +91,7 @@
           "image": "/img/programs/freeride.webp",
           "blurb": "Big mountain skiing in the powder and steeps of Mount Washington.",
           "age": "12 to 18",
-          "schedule": { "start": "January 2", "end": "March 21" },
+          "schedule": { "start": "December 12", "end": "March 21" },
           "prices": [
             { "label": "1 day/week", "value": "$1694", "days": "+/- 26" },
             { "label": "2 days/week", "value": "$2420", "days": "+/- 38" }
@@ -111,7 +111,7 @@
       "image": "/img/programs/competitive-freestyle.webp",
       "blurb": "For athletes actively competing or training toward provincial/national events.",
       "age": "13 to 18",
-      "schedule": { "start": "January 2", "end": "March 28" },
+      "schedule": { "start": "December 12", "end": "March 28" },
       "prices": [
         { "label": "2 days/week", "value": "$2662", "days": "+/- 42" }
       ],
