@@ -173,7 +173,11 @@
         { "label": "3 days camp", "value": "TBA", "days": "" }
       ],
       "notes": {
-        "schedule": ["faq"]
+        "schedule": [
+          "**Included** in Freeride Comp Team and Competitive Freestyle.",
+          "**Not included** in other programs. Athletes in those programs can register for it separately.", 
+            "faq"
+        ]
       }
     },
 
