@@ -4,7 +4,7 @@ program: freestylerz
 
 An intermediate program for athletes considering competing in
 the sport, or athletes who have reached the appropriate skill
-level. Freestylerz is for skiers age 13 to 17 who are choosing
+level. Freestylerz is for skiers age 13 to 18 who are choosing
 to make a commitment to developing and refining their
 slopestyle, moguls, and big air skills. Skiers are placed in
 groups based on ability and age at the coach's discretion.
