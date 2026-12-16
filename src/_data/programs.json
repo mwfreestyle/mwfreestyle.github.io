@@ -55,7 +55,6 @@
           { "label": "1 day/week", "value": "$950", "days": "12" },
           { "label": "2 days/week", "value": "$1742", "days": "24" }
         ],
-        "included": ["Spring Break Camp"],
         "requirements": ["reqClub", "reqMembership"],
         "notes": {
           "schedule": ["faq"],
@@ -75,7 +74,6 @@
         { "label": "1 day/week", "value": "$950", "days": "12" },
         { "label": "2 days/week", "value": "$1742", "days": "24" }
       ],
-      "included": ["Spring Break Camp"],
       "requirements": ["reqClub", "reqMembership"],
       "notes": {
         "schedule": ["faq"],
